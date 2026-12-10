@@ -365,7 +365,7 @@ async function openNiche(slug){
   const {cat, it} = found;
   document.title = it.name + ' \u2014 377 Instagram Niches by Sifu Yik';
   detail.innerHTML = `<button class="backlink" type="button" onclick="location.hash='#top'">&larr; All niches</button>
-    <div class="tag">Primary list \u00b7 ${esc(cat.name)}</div>
+    <div class="tag">Core list \u00b7 ${esc(cat.name)}</div>
     <h2>${esc(it.name)}</h2>
     <p class="angle">${esc(it.angle)}</p>
     <p class="detail-msg">Loading the top 20\u2026</p>`;
@@ -388,20 +388,20 @@ async function openNiche(slug){
       <td class="dim blur">${esc(a.cat)}</td>
       <td><button class="mini-copy copy" type="button" data-copy="@${esc(a.u)}">Copy</button></td>
     </tr>`).join('')}</tbody>
-  </table></div>` : `<p class="detail-msg">No primary accounts in this niche yet.</p>`;
+  </table></div>` : `<p class="detail-msg">No core accounts in this niche yet.</p>`;
   detail.innerHTML = `<button class="backlink" type="button" onclick="location.hash='#top'">&larr; All niches</button>
-    <div class="tag">Primary list \u00b7 ${esc(cat.name)}</div>
+    <div class="tag">Core list \u00b7 ${esc(cat.name)}</div>
     <h2>${esc(it.name)}</h2>
     <p class="angle">${esc(it.angle)}</p>
     <div class="dstats">
       <div class="stat"><b>${rows.length}</b><span>top accounts shown</span></div>
-      <div class="stat"><b>${pool.toLocaleString()}</b><span>primary accounts</span></div>
-      <div class="stat"><b>Free</b><span>top 20, primary only</span></div>
+      <div class="stat"><b>${pool.toLocaleString()}</b><span>core accounts</span></div>
+      <div class="stat"><b>Free</b><span>top 20, core list</span></div>
     </div>
     ${body}
     <div class="lockbox">
       <h3>See the rest of this niche.</h3>
-      <p>${more.toLocaleString()} more accounts in this niche\u2019s primary list, plus the full Core and Any lists \u2014 and the engagement, confidence and categories for the 20 above. Paid Substack members get the full igspy site with all Top 1,000; Seekers also get the full CSV file.</p>
+      <p>${more.toLocaleString()} more accounts in this niche\u2019s core list, plus the full Primary and Any lists \u2014 and the engagement, confidence and categories for the 20 above. Paid Substack members get the full igspy site with all Top 1,000; Seekers also get the full CSV file.</p>
       <a class="btn" href="${TRAINING_URL}" target="_blank" rel="noopener">Upgrade to unlock the full file</a>
     </div>`;
   detail.querySelectorAll('.mini-copy').forEach(b => b.onclick = async () => {
