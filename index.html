@@ -38,8 +38,32 @@
   }
   a { color: inherit; }
   .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  /* Countdown bar to the Instagram Training (Sat 12 Dec 2026, 3PM SGT).
+     Sticky at the very top, above header.top (z-index 30 > 20). Fixed
+     52px height so the sticky offsets below stay exact: header sticks at
+     52px, .controls at 52 + header height (116px desktop / 112px mobile). */
+  #countdown {
+    position: sticky; top: 0; z-index: 30;
+    background: linear-gradient(90deg, #962fbf, #d62976 55%, #fa7e1e);
+    color: #fff;
+  }
+  #countdown .cd-inner {
+    width: min(1120px, calc(100% - 32px)); margin: 0 auto;
+    min-height: 52px; display: flex; align-items: center; gap: 14px;
+    font-size: 14px; padding: 8px 0;
+  }
+  #countdown .cd-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; flex: none; animation: cdpulse 1.6s ease-in-out infinite; }
+  @keyframes cdpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  #countdown .cd-label { font-weight: 580; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #countdown .cd-short { display: none; }
+  #countdown .cd-time { font-variant-numeric: tabular-nums; font-weight: 580; white-space: nowrap; }
+  #countdown a.cd-btn {
+    margin-left: auto; flex: none; text-decoration: none; background: #fff; color: #d62976;
+    padding: 7px 14px; border-radius: 999px; font-weight: 580; font-size: 13px; white-space: nowrap;
+  }
+  #countdown a.cd-btn:hover { background: #fff0f6; }
   header.top {
-    position: sticky; top: 0; z-index: 20;
+    position: sticky; top: 52px; z-index: 20;
     backdrop-filter: blur(14px);
     background: rgba(255, 247, 248, 0.88);
     border-bottom: 1px solid var(--line);
@@ -95,7 +119,7 @@
   .how strong { font-family: Fraunces, serif; display: block; margin-bottom: 4px; }
   .how p { margin: 0; color: var(--muted); font-size: 14px; }
   .controls {
-    position: sticky; top: 64px; z-index: 15; padding: 8px 0 12px;
+    position: sticky; top: 116px; z-index: 15; padding: 8px 0 12px;
     /* Opaque bar: without a background the niche cards scroll visibly
        underneath this sticky bar and their text collides with the chips
        (bug seen 2026-12-10). Same treatment as header.top above. */
@@ -213,12 +237,24 @@
   .detail-msg { text-align: center; padding: 40px 10px; color: var(--muted); }
   @media (max-width: 800px) {
     .how, .grid, .cta, .live { grid-template-columns: 1fr; }
-    .controls { top: 60px; }
+    .controls { top: 112px; }
     h1 { font-size: 42px; }
+    #countdown .cd-inner { font-size: 13px; gap: 10px; }
+    #countdown .cd-full { display: none; }
+    #countdown .cd-short { display: inline; }
   }
 </style>
 </head>
 <body>
+<div id="countdown">
+  <div class="cd-inner">
+    <span class="cd-dot" aria-hidden="true"></span>
+    <span class="cd-label cd-full" id="cdLabel">Instagram Growth Training · Sat 12 Dec, 3:00 PM SGT</span>
+    <span class="cd-label cd-short">Training · Sat 3PM SGT</span>
+    <span class="cd-time" id="cdTime">Starts in …</span>
+    <a class="cd-btn" href="https://sifuyik.substack.com/p/join-instagram-growth-training" target="_blank" rel="noopener">Join the training</a>
+  </div>
+</div>
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#top">
@@ -338,6 +374,30 @@ render();
 
 const detail = document.getElementById('detail');
 const TRAINING_URL = 'https://sifuyik.substack.com/p/join-instagram-growth-training';
+
+/* Countdown to the Instagram Training: Sat 12 Dec 2026, 3:00 PM SGT.
+   The +08:00 offset makes the target exact in every viewer's timezone.
+   After the start time the bar switches to "Live now". */
+const TRAINING_START = new Date('2026-12-12T15:00:00+08:00');
+function tickCountdown(){
+  const el = document.getElementById('cdTime');
+  if (!el) return;
+  const diff = TRAINING_START - Date.now();
+  if (diff <= 0) {
+    el.textContent = 'Live now';
+    const lab = document.getElementById('cdLabel');
+    if (lab) lab.textContent = 'The Instagram Training is live now';
+    return;
+  }
+  const s = Math.floor(diff / 1000);
+  const d = Math.floor(s / 86400);
+  const h = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+  const m = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  el.textContent = 'Starts in ' + d + 'd ' + h + 'h ' + m + 'm ' + sec + 's';
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
 const homeViews = Array.from(document.querySelectorAll('.hero, .controls, #board, #empty, #live, .cta'));
 let TOP20 = null;
 let top20Loading = null;
