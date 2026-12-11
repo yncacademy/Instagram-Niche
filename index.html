@@ -65,7 +65,7 @@
   header.top {
     position: sticky; top: 52px; z-index: 20;
     backdrop-filter: blur(14px);
-    background: rgba(255, 247, 248, 0.88);
+    background: rgba(255, 247, 248, 0.94);
     border-bottom: 1px solid var(--line);
   }
   .top-inner {
@@ -219,6 +219,14 @@
   .detail .angle { font-size: 18px; color: #40263c; max-width: 680px; margin: 0 0 18px; }
   .detail .dstats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
   .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+  /* Floating unlock pill over the blurred table (Yik, 2026-12-11): sticks
+     to the bottom of the viewport while the table scrolls, so people see
+     WHY the columns are blurred without scrolling to the lockbox. It is
+     constrained to .table-zone, so it hands off to the lockbox below. */
+  .table-zone { position: relative; }
+  .unlock-float { position: sticky; bottom: 14px; z-index: 5; display: flex; justify-content: center; margin-top: -52px; padding-bottom: 2px; pointer-events: none; }
+  .unlock-btn { pointer-events: auto; text-decoration: none; color: #fff; font-weight: 580; font-size: 14px; background: linear-gradient(90deg, #962fbf, #d62976 55%, #fa7e1e); padding: 11px 18px; border-radius: 999px; box-shadow: 0 12px 26px rgba(214, 41, 118, 0.35); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+  .unlock-btn:hover { filter: brightness(1.06); }
   table.accts { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
   .accts th, .accts td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .accts tr:last-child td { border-bottom: 0; }
@@ -436,7 +444,7 @@ async function openNiche(slug){
   const rows = (niche && niche.accounts) || [];
   const pool = niche ? niche.rows : 0;
   const more = Math.max(pool - rows.length, 0);
-  const body = rows.length ? `<div class="table-wrap"><table class="accts">
+  const body = rows.length ? `<div class="table-zone"><div class="table-wrap"><table class="accts">
     <thead><tr><th>#</th><th>Handle</th><th>Name</th><th class="num">Followers</th><th class="num">Eng. \uD83D\uDD12</th><th>Confidence \uD83D\uDD12</th><th>Categories \uD83D\uDD12</th><th></th></tr></thead>
     <tbody>${rows.map(a => `<tr>
       <td class="dim">${a.r ?? ''}</td>
@@ -448,7 +456,8 @@ async function openNiche(slug){
       <td class="dim blur">${esc(a.cat)}</td>
       <td><button class="mini-copy copy" type="button" data-copy="@${esc(a.u)}">Copy</button></td>
     </tr>`).join('')}</tbody>
-  </table></div>` : `<p class="detail-msg">No core accounts in this niche yet.</p>`;
+  </table></div>
+    <div class="unlock-float"><a class="unlock-btn" href="${TRAINING_URL}" target="_blank" rel="noopener">🔒 Unlock the full table — members only</a></div></div>` : `<p class="detail-msg">No core accounts in this niche yet.</p>`;
   detail.innerHTML = `<button class="backlink" type="button" onclick="location.hash='#top'">&larr; All niches</button>
     <div class="tag">Core list \u00b7 ${esc(cat.name)}</div>
     <h2>${esc(it.name)}</h2>
