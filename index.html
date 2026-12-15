@@ -257,10 +257,10 @@
 <div id="countdown">
   <div class="cd-inner">
     <span class="cd-dot" aria-hidden="true"></span>
-    <span class="cd-label cd-full" id="cdLabel">Instagram Growth Training · Sat 12 Dec, 3:00 PM SGT</span>
-    <span class="cd-label cd-short">Training · Sat 3PM SGT</span>
-    <span class="cd-time" id="cdTime">Starts in …</span>
-    <a class="cd-btn" href="https://sifuyik.substack.com/p/join-instagram-growth-training" target="_blank" rel="noopener">Join the training</a>
+    <span class="cd-label cd-full" id="cdLabel">Instagram Growth Training · Full replay now available</span>
+    <span class="cd-label cd-short">Training replay available</span>
+    <span class="cd-time" id="cdTime">Replay available</span>
+    <a class="cd-btn" href="https://sifuyik.substack.com/p/paid-subscriber-benefit-on-sifu-yik" target="_blank" rel="noopener">Watch the replay</a>
   </div>
 </div>
 <header class="top">
@@ -381,7 +381,7 @@ renderChips();
 render();
 
 const detail = document.getElementById('detail');
-const TRAINING_URL = 'https://sifuyik.substack.com/p/join-instagram-growth-training';
+const TRAINING_URL = 'https://sifuyik.substack.com/p/paid-subscriber-benefit-on-sifu-yik';
 
 /* Countdown to the Instagram Training: Sat 12 Dec 2026, 3:00 PM SGT.
    The +08:00 offset makes the target exact in every viewer's timezone.
@@ -392,9 +392,9 @@ function tickCountdown(){
   if (!el) return;
   const diff = TRAINING_START - Date.now();
   if (diff <= 0) {
-    el.textContent = 'Live now';
+    el.textContent = 'Replay available';
     const lab = document.getElementById('cdLabel');
-    if (lab) lab.textContent = 'The Instagram Training is live now';
+    if (lab) lab.textContent = 'Instagram Growth Training · Full replay now available';
     return;
   }
   const s = Math.floor(diff / 1000);
