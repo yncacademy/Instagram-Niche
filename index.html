@@ -252,6 +252,23 @@
     #countdown .cd-short { display: inline; }
   }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '941233287921707');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=941233287921707&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div id="countdown">
@@ -493,6 +510,150 @@ function route(){
 window.addEventListener('hashchange', route);
 
 route();
+</script>
+
+<!-- Sifu Yik training pop-up + tracking passthrough (added 2026-12-18) -->
+<style>
+  #sifu-popup-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(20, 10, 18, 0.48);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 250ms ease;
+  }
+  #sifu-popup-overlay[hidden] { display: none; }
+  #sifu-popup-overlay.sifu-popup-show { opacity: 1; }
+  .sifu-popup-card {
+    position: relative; background: #ffffff; color: #261423;
+    border-radius: 16px; padding: 28px 26px 22px;
+    width: calc(100% - 32px); max-width: 480px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    transform: translateY(12px); transition: transform 250ms ease;
+    font-family: inherit; text-align: left;
+  }
+  #sifu-popup-overlay.sifu-popup-show .sifu-popup-card { transform: translateY(0); }
+  .sifu-popup-card h2 { margin: 0 36px 10px 0; font-size: 24px; line-height: 1.2; }
+  .sifu-popup-card p { margin: 0 0 18px; font-size: 16px; line-height: 1.5; }
+  .sifu-popup-close {
+    position: absolute; top: 10px; right: 12px;
+    background: none; border: none; cursor: pointer;
+    font-size: 28px; line-height: 1; color: #756174; padding: 4px 8px;
+  }
+  .sifu-popup-cta {
+    display: block; text-align: center; text-decoration: none;
+    background: #261423; color: #ffffff !important;
+    padding: 13px 18px; border-radius: 10px; font-size: 16px; font-weight: 600;
+  }
+  .sifu-popup-dismiss {
+    display: block; margin: 12px auto 0; background: none; border: none;
+    cursor: pointer; color: #756174; font-size: 14px; text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    #sifu-popup-overlay { align-items: flex-end; justify-content: center; }
+    .sifu-popup-card {
+      width: 100%; max-width: 100%;
+      border-radius: 16px 16px 0 0;
+      padding: 24px 20px 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sifu-popup-overlay, .sifu-popup-card { transition: none; }
+  }
+</style>
+<div id="sifu-popup-overlay" hidden>
+  <div class="sifu-popup-card" role="dialog" aria-modal="true" aria-labelledby="sifu-popup-title">
+    <button type="button" class="sifu-popup-close" id="sifu-popup-close" aria-label="Close">&times;</button>
+    <h2 id="sifu-popup-title">Found a niche you like?</h2>
+    <p>Watch how I grew @sifuyik from zero to 550K in one year — start with the free preview and free mini notes. The full 3.5-hour training is inside for paid members.</p>
+    <a class="sifu-popup-cta" id="sifu-popup-cta" href="https://sifuyik.substack.com/p/from-zero-to-549k-the-instagram-growth-41e">Watch the free preview</a>
+    <button type="button" class="sifu-popup-dismiss" id="sifu-popup-dismiss">Not now, keep browsing</button>
+  </div>
+</div>
+<script>
+(function () {
+  var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'];
+  var pageParams = new URLSearchParams(window.location.search);
+
+  function applyPassthrough() {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var url;
+      try { url = new URL(a.href, window.location.href); } catch (e) { continue; }
+      if (url.hostname !== 'sifuyik.substack.com') continue;
+      var changed = false;
+      for (var k = 0; k < TRACK_KEYS.length; k++) {
+        var key = TRACK_KEYS[k];
+        var val = pageParams.get(key);
+        if (val && !url.searchParams.has(key)) {
+          url.searchParams.set(key, val);
+          changed = true;
+        }
+      }
+      if (changed) a.href = url.toString();
+    }
+  }
+  applyPassthrough();
+
+  var STORE_KEY = 'sifu_popup_seen';
+  function markSeen(value) {
+    try { localStorage.setItem(STORE_KEY, value); } catch (e) {}
+  }
+  function seenBlocked() {
+    var v = null;
+    try { v = localStorage.getItem(STORE_KEY); } catch (e) {}
+    if (!v) return false;
+    if (v === 'permanent') return true;
+    var expiry = parseInt(v, 10);
+    return !isNaN(expiry) && expiry > Date.now();
+  }
+
+  // If a training/Substack CTA is clicked, never show the pop-up afterwards.
+  var allLinks = document.querySelectorAll('a[href]');
+  for (var j = 0; j < allLinks.length; j++) {
+    (function (a) {
+      var u;
+      try { u = new URL(a.href, window.location.href); } catch (e) { return; }
+      if (u.hostname === 'sifuyik.substack.com') {
+        a.addEventListener('click', function () { markSeen('permanent'); });
+      }
+    })(allLinks[j]);
+  }
+
+  var overlay = document.getElementById('sifu-popup-overlay');
+  if (!overlay || seenBlocked()) return;
+  var shown = false;
+
+  function showPopup() {
+    if (shown || seenBlocked()) return;
+    shown = true;
+    applyPassthrough();
+    overlay.hidden = false;
+    // Force reflow so the transition runs.
+    void overlay.offsetWidth;
+    overlay.classList.add('sifu-popup-show');
+    window.removeEventListener('scroll', onScroll);
+  }
+  function closePopup() {
+    markSeen(String(Date.now() + 7 * 24 * 60 * 60 * 1000));
+    overlay.classList.remove('sifu-popup-show');
+    overlay.hidden = true;
+    window.removeEventListener('scroll', onScroll);
+  }
+  function onScroll() {
+    var doc = document.documentElement;
+    var total = doc.scrollHeight - window.innerHeight;
+    if (total > 0 && window.scrollY / total >= 0.5) showPopup();
+  }
+
+  document.getElementById('sifu-popup-close').addEventListener('click', closePopup);
+  document.getElementById('sifu-popup-dismiss').addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && shown && !overlay.hidden) closePopup();
+  });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(showPopup, 45000);
+})();
 </script>
 </body>
 </html>
