@@ -589,24 +589,24 @@ route();
   var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid'];
   var pageParams = new URLSearchParams(window.location.search);
 
+  function applyToLink(a) {
+    var url;
+    try { url = new URL(a.href, window.location.href); } catch (e) { return; }
+    if (url.hostname !== 'sifuyik.substack.com') return;
+    var changed = false;
+    for (var k = 0; k < TRACK_KEYS.length; k++) {
+      var key = TRACK_KEYS[k];
+      var val = pageParams.get(key);
+      if (val && !url.searchParams.has(key)) {
+        url.searchParams.set(key, val);
+        changed = true;
+      }
+    }
+    if (changed) a.href = url.toString();
+  }
   function applyPassthrough() {
     var links = document.querySelectorAll('a[href]');
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i];
-      var url;
-      try { url = new URL(a.href, window.location.href); } catch (e) { continue; }
-      if (url.hostname !== 'sifuyik.substack.com') continue;
-      var changed = false;
-      for (var k = 0; k < TRACK_KEYS.length; k++) {
-        var key = TRACK_KEYS[k];
-        var val = pageParams.get(key);
-        if (val && !url.searchParams.has(key)) {
-          url.searchParams.set(key, val);
-          changed = true;
-        }
-      }
-      if (changed) a.href = url.toString();
-    }
+    for (var i = 0; i < links.length; i++) applyToLink(links[i]);
   }
   applyPassthrough();
 
@@ -634,6 +634,19 @@ route();
       }
     })(allLinks[j]);
   }
+
+  // Safety net: links the page builds after load (e.g. the IG site's
+  // "Unlock the full table" button) get the same tag at click time.
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, window.location.href); } catch (err) { return; }
+    if (u.hostname === 'sifuyik.substack.com') {
+      applyToLink(a);
+      markSeen('permanent');
+    }
+  }, true);
 
   var overlay = document.getElementById('sifu-popup-overlay');
   if (!overlay || seenBlocked()) return;
