@@ -267,6 +267,19 @@
     #countdown .cd-full { display: none; }
     #countdown .cd-short { display: inline; }
   }
+
+  /* Mid-page CTA + sticky mobile CTA (added 2026-12-19) */
+  .mid-cta { text-align: center; margin: 28px 0 4px; }
+  .mid-cta p { margin: 0 0 12px; color: var(--muted); }
+  .mid-cta-btn { display: inline-block; text-decoration: none; background: linear-gradient(90deg, #962fbf, #d62976 55%, #fa7e1e); color: #fff; padding: 13px 28px; border-radius: 999px; font-weight: 580; }
+  .sticky-cta { display: none; }
+  @media (max-width: 760px) {
+    .sticky-cta { display: flex; align-items: center; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: rgba(255, 247, 248, 0.97); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(10px); }
+    .sticky-cta-text { font-weight: 580; font-size: 14px; white-space: nowrap; }
+    .sticky-cta-btn { flex: 1; text-align: center; text-decoration: none; background: linear-gradient(90deg, #962fbf, #d62976 55%, #fa7e1e); color: #fff; padding: 12px 10px; border-radius: 999px; font-weight: 580; font-size: 15px; white-space: nowrap; }
+    body { padding-bottom: 70px; }
+  }
+  @media (max-width: 420px) { .sticky-cta-text { display: none; } }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -291,9 +304,9 @@ src="https://www.facebook.com/tr?id=941233287921707&ev=PageView&noscript=1"
   <div class="cd-inner">
     <span class="cd-dot" aria-hidden="true"></span>
     <span class="cd-label cd-full" id="cdLabel">Instagram Growth Training · Full replay now available</span>
-    <span class="cd-label cd-short">Training replay available</span>
-    <span class="cd-time" id="cdTime">Replay available</span>
-    <a class="cd-btn" href="https://sifuyik.substack.com/p/from-zero-to-549k-the-instagram-growth-41e" target="_blank" rel="noopener">Watch the replay</a>
+    <span class="cd-label cd-short">Replay is up</span>
+    
+    <a class="cd-btn" href="https://sifuyik.substack.com/p/from-zero-to-549k-the-instagram-growth-41e" target="_blank" rel="noopener">Watch the Instagram Training</a>
   </div>
 </div>
 <header class="top">
@@ -321,6 +334,8 @@ src="https://www.facebook.com/tr?id=941233287921707&ev=PageView&noscript=1"
       <article><strong>2. Use the angle</strong><p>Each card is a first post, not a brand manifesto. Film that, then repeat the format.</p></article>
       <article><strong>3. Capture three accounts</strong><p>Find who already wins in that niche. Study the hook before you invent one.</p></article>
     </div>
+    <div class="mid-cta"><p>See how this works, step by step, in the free training preview.</p><a class="mid-cta-btn" href="https://sifuyik.substack.com/p/from-zero-to-549k-the-instagram-growth-41e" target="_blank" rel="noopener">Watch the free preview</a></div>
+
   </section>
   <div class="wrap controls">
     <input class="search" id="q" type="search" placeholder="Search niches, angles, or categories…" autocomplete="off" />
@@ -575,6 +590,7 @@ route();
     #sifu-popup-overlay, .sifu-popup-card { transition: none; }
   }
 </style>
+<div class="sticky-cta"><span class="sticky-cta-text">Free training preview</span><a class="sticky-cta-btn" href="https://sifuyik.substack.com/p/from-zero-to-549k-the-instagram-growth-41e" target="_blank" rel="noopener">Watch the free preview</a></div>
 <div id="sifu-popup-overlay" hidden>
   <div class="sifu-popup-card" role="dialog" aria-modal="true" aria-labelledby="sifu-popup-title">
     <button type="button" class="sifu-popup-close" id="sifu-popup-close" aria-label="Close">&times;</button>
