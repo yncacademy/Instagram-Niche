@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Instagram Niche Map — 377 Niches | Sifu Yik</title>
-<meta name="description" content="Search 377 Instagram niches in 32 lanes. Pick one niche, see the top 20 accounts winning in it, and get a one-line content angle for your first post. Free map by Sifu Yik." />
+<title>377 Niches for Instagram Creators | Sifu Yik</title>
+<meta name="description" content="Search 377 niches for Instagram creators in 32 lanes. Pick one niche, see the top 20 accounts winning in it, and get a one-line content angle for your first post. Free map by Sifu Yik." />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="https://pub-7e0aee23f79743af9449b767d14cd26f.r2.dev/brand/ig/favicon-32x32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="https://pub-7e0aee23f79743af9449b767d14cd26f.r2.dev/brand/ig/apple-touch-icon.png" />
 <meta name="theme-color" content="#d62976" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Sifu Yik" />
-<meta property="og:title" content="377 Instagram Niches — Pick One &amp; See Who Is Winning | Sifu Yik" />
-<meta property="og:description" content="Search 377 Instagram niches in 32 lanes. Pick one niche, see the top 20 accounts winning in it, and get a one-line content angle for your first post. Free map by Sifu Yik." />
+<meta property="og:title" content="377 Niches for Instagram Creators — Pick One &amp; See Who Is Winning | Sifu Yik" />
+<meta property="og:description" content="Search 377 niches for Instagram creators in 32 lanes. Pick one niche, see the top 20 accounts winning in it, and get a one-line content angle for your first post. Free map by Sifu Yik." />
 <meta property="og:url" content="https://ig.sifuyik.com/" />
 <meta property="og:image" content="https://pub-7e0aee23f79743af9449b767d14cd26f.r2.dev/brand/ig/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="377 Instagram Niches — Pick One &amp; See Who Is Winning | Sifu Yik" />
-<meta name="twitter:description" content="Search 377 Instagram niches in 32 lanes. Pick one niche, see the top 20 accounts winning in it, and get a one-line content angle for your first post. Free map by Sifu Yik." />
+<meta name="twitter:title" content="377 Niches for Instagram Creators — Pick One &amp; See Who Is Winning | Sifu Yik" />
+<meta name="twitter:description" content="Search 377 niches for Instagram creators in 32 lanes. Pick one niche, see the top 20 accounts winning in it, and get a one-line content angle for your first post. Free map by Sifu Yik." />
 <meta name="twitter:image" content="https://pub-7e0aee23f79743af9449b767d14cd26f.r2.dev/brand/ig/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -117,6 +117,7 @@
     font-family: Fraunces, serif; font-weight: 620; letter-spacing: -0.035em;
     font-size: clamp(40px, 6vw, 72px); line-height: 0.96; margin: 12px 0 16px;
   }
+  h1 .h1-sub { font-size: 0.52em; font-weight: 620; letter-spacing: -0.02em; }
   h1 em { font-style: italic; background: linear-gradient(90deg, #962fbf, #d62976, #fa7e1e); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lede { max-width: 640px; font-size: 18px; color: #40263c; margin: 0 0 22px; }
   .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
@@ -321,7 +322,7 @@ src="https://www.facebook.com/tr?id=941233287921707&ev=PageView&noscript=1"
 <main id="top">
   <section class="hero wrap">
     <div class="kicker"><i></i> By Sifu Yik</div>
-    <h1>377 Instagram Niches<br><em>by Sifu Yik.</em></h1>
+    <h1>377 Niches<br><span class="h1-sub">for Instagram Creators</span><br><em>by Sifu Yik.</em></h1>
     <p class="lede">Pick your niche. See the top 20 accounts winning in it. The rest is inside.</p>
     <div class="stats">
       <div class="stat"><b>32</b><span>lanes on the map</span></div>
@@ -479,7 +480,7 @@ async function openNiche(slug){
   window.scrollTo(0, 0);
   if (!found) { detail.innerHTML = `<button class="backlink" type="button" onclick="location.hash='#top'">&larr; All niches</button><p class="detail-msg">That niche is not on the map.</p>`; return; }
   const {cat, it} = found;
-  document.title = it.name + ' \u2014 377 Instagram Niches by Sifu Yik';
+  document.title = it.name + ' \u2014 377 Niches for Instagram Creators by Sifu Yik';
   detail.innerHTML = `<button class="backlink" type="button" onclick="location.hash='#top'">&larr; All niches</button>
     <div class="tag">Core list \u00b7 ${esc(cat.name)}</div>
     <h2>${esc(it.name)}</h2>
@@ -528,7 +529,7 @@ async function openNiche(slug){
 }
 
 function showHome(){
-  document.title = 'Instagram Creator Niche Map \u2014 by Sifu Yik';
+  document.title = '377 Niches for Instagram Creators | Sifu Yik';
   detail.hidden = true;
   detail.innerHTML = '';
   homeViews.forEach(el => el.style.display = '');
